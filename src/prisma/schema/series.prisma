@@ -1,0 +1,21 @@
+// use prisma-8
+model Series {
+  id        String        @id @onCreate(cuid(2))
+  title     String
+  slug      String        @unique
+
+  description String
+  year      Int?
+  rating    String?
+  imageUrl  String        @map("image_url")
+  posterUrl String        @map("poster_url")
+
+  genres    SeriesGenre[]
+  episodes  Episode[]
+
+  createdAt DateTime      @default(now()) @onCreate(now()) @map("created_at")
+  updatedAt DateTime      @default(now()) @onCreate(now()) @onUpdate(now()) @map("updated_at")
+
+
+  @@map("series")
+}

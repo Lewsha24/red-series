@@ -1,0 +1,23 @@
+// use prisma-8
+model Episode {
+  id        String   @id @onCreate(cuid(2))
+  title     String
+  slug      String   @unique
+
+  description String?
+  year      Int?
+  rating    String?
+  imageUrl  String? @map("image_url")
+
+  durationSec Int      @map("duration_sec")
+
+  thumbnailUrl String  @map("thumbnail_url")
+  videoUrl    String   @map("video_url")
+
+  // один ко многим с сезоном
+  seriesId  String @map("series_id")
+  series Series @relation(fields: [seriesId], references: [id])
+
+  createdAt DateTime @default(now()) @onCreate(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @onCreate(now()) @onUpdate(now()) @map("updated_at")
+}
