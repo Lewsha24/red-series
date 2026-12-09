@@ -49,7 +49,7 @@ export default definePrismaConfig({
 `DATABASE_URL` is read from your [`.env`](./.env) file:
 
 ```env
-DATABASE_URL="postgresql://user:password@localhost:5432/mydb"
+DATABASE_URL="postgresql://user:password@localhost:5432/mdb"
 ```
 
 ## The transition loop
