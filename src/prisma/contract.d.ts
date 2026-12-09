@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'051d378fdec4bed4a7fed0db18aee65449d49454c010bb46e00e30b92c89514f'>;
+  StorageHashBase<'6964e04354af534e5caefb2bae8f574c26be5e203c179d126a5102f9525a90b3'>;
 export type ExecutionHash =
   ExecutionHashBase<'73e9c89e0e4361f24b83a51f8cf99e7d7c3af13c68670dc077c4bd437b846c8e'>;
 export type ProfileHash =
@@ -336,6 +336,7 @@ export namespace Models {
     imageUrl: FieldOutputTypes['public']['Series']['imageUrl'];
     posterUrl: FieldOutputTypes['public']['Series']['posterUrl'];
     rating: FieldOutputTypes['public']['Series']['rating'];
+    ratingAge: FieldOutputTypes['public']['Series']['ratingAge'];
     slug: FieldOutputTypes['public']['Series']['slug'];
     title: FieldOutputTypes['public']['Series']['title'];
     updatedAt: FieldOutputTypes['public']['Series']['updatedAt'];
@@ -596,6 +597,12 @@ type ContractBase = Omit<
                 readonly rating: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly rating_age: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
@@ -891,6 +898,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly ratingAge: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly slug: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -946,6 +957,7 @@ type ContractBase = Omit<
                 readonly imageUrl: { readonly column: 'image_url' };
                 readonly posterUrl: { readonly column: 'poster_url' };
                 readonly rating: { readonly column: 'rating' };
+                readonly ratingAge: { readonly column: 'rating_age' };
                 readonly slug: { readonly column: 'slug' };
                 readonly title: { readonly column: 'title' };
                 readonly updatedAt: { readonly column: 'updated_at' };

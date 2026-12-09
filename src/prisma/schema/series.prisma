@@ -1,4 +1,5 @@
 // use prisma-8
+// Сериал
 model Series {
   id        String        @id @onCreate(cuid(2))
   title     String
@@ -7,6 +8,7 @@ model Series {
   description String
   year      Int?
   rating    String?
+  ratingAge Int?          @map("rating_age")
   imageUrl  String        @map("image_url")
   posterUrl String        @map("poster_url")
 
