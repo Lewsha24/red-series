@@ -4,8 +4,8 @@ import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
 export default definePrismaConfig({
   orm: ormConfig({
-    contract: "src/prisma/schema/**/*.prisma",
-    output: "src/prisma",
+    contract: "prisma/schema/**/*.prisma",
+    output: "prisma",
     db: {
       connection: process.env['DATABASE_URL']!,
     },

@@ -2,9 +2,9 @@
 // Жанры
 model Genre {
   id        String        @id @onCreate(cuid(2))
+
+  name      String
   slug      String        @unique
-
-
   series    SeriesGenre[]
 
   createdAt DateTime      @default(now()) @onCreate(now()) @map("created_at")

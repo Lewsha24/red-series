@@ -1,36 +1,180 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RED Series
 
-## Getting Started
+**RED Series** — демонстрационная стриминговая платформа в стиле Netflix: каталог сериалов, карточки с рейтингами, страницы сезонов и эпизодов, поиск и собственный видеоплеер с продолжением просмотра.
 
-First, run the development server:
+Интерфейс полностью на русском языке, тёмная тема с фирменным красным `#E50914`, адаптирован под десктоп, планшеты и мобильные устройства.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Главная страница](docs/screenshots/home.webp)
+
+## Возможности
+
+### Каталог
+- Главная страница с hero-блоком, топом популярных сериалов, новинками, полным каталогом и подборками по жанрам.
+- Поиск по каталогу (кнопка в шапке, `Ctrl/Cmd + K` или `/`).
+- Панель уведомлений и профиль с «Моим списком».
+- Карточки сериалов с постером, рейтингом, возрастным ограничением, годом и жанрами.
+
+### Страница сериала
+- Hero с постером, описанием, рейтингом IMDb, возрастным рейтингом и жанрами.
+- Кнопки «Смотреть», «В список» и «Поделиться».
+- Переключение сезонов и список эпизодов с превью, длительностью и описанием.
+- Похожие сериалы и блок «О сериале».
+- Отдельная страница 404 и skeleton-загрузка.
+
+### Видеоплеер
+- Полноэкранный плеер в стиле Netflix на нативном `<video>`.
+- Play/Pause, перемотка ±10 секунд, таймлайн с drag-перемоткой, громкость, скорость воспроизведения, Picture-in-Picture и fullscreen.
+- Панель серий прямо в плеере.
+- Сохранение позиции просмотра и возврат к месту остановки.
+- Автопереход к следующей серии с 5-секундным обратным отсчётом и возможностью отмены.
+- Кнопка «Пропустить заставку».
+- Горячие клавиши: `Space`, `←`/`→`, `M`, `F`, `Esc`.
+
+### Продолжить просмотр
+- Блок на главной с прогрессом по последним сериям.
+- Данные хранятся в `localStorage` и переживают перезагрузку страницы.
+- Синхронизация состояния между вкладками через `useSyncExternalStore`.
+
+## Скриншоты
+
+| Главная | Страница сериала |
+| --- | --- |
+| ![Главная](docs/screenshots/home.webp) | ![Страница сериала](docs/screenshots/series-detail.webp) |
+
+| Плеер | Мобильная версия |
+| --- | --- |
+| ![Плеер](docs/screenshots/player.webp) | ![Мобильная версия](docs/screenshots/mobile.webp) |
+
+## Технологии
+
+| Технология | Версия | Назначение |
+| --- | --- | --- |
+| [Next.js](https://nextjs.org/) | 16.4.6 (App Router, Turbopack) | Роутинг, серверные компоненты, кэширование |
+| [React](https://react.dev/) | 19.3 | UI и клиентские компоненты |
+| [TypeScript](https://www.typescriptlang.org/) | 5 | Типизация |
+| [Tailwind CSS](https://tailwindcss.com/) | 4.3 | Стили и адаптивная вёрстка |
+| [Prisma ORM](https://www.prisma.io/) | 8 (release candidate) | Работа с PostgreSQL через `db.orm.public.*` |
+| PostgreSQL | 15+ | База данных |
+| [lucide-react](https://lucide.dev/) | 1.x | Иконки |
+| [next/font](https://nextjs.org/docs/app/api-reference/components/font) | — | Шрифт Inter (latin + cyrillic) |
+
+Дополнительно включены `cacheComponents`, `partialPrefetching` и React Compiler в `next.config.ts`.
+
+## Структура проекта
+
+```
+red-series/
+├── docs/screenshots/          # скриншоты для README
+├── migrations/                # миграции Prisma 8
+├── prisma/
+│   ├── schema/                # модели: Series, Episode, Genre, SeriesGenre
+│   ├── db.ts                  # Prisma 8 клиент (db.orm.public.*)
+│   ├── contract.json/.d.ts    # сгенерированный контракт Prisma 8
+│   └── seed.ts                # сиды: 3 сериала, 15 эпизодов, жанры
+├── public/
+│   ├── demo.mp4               # демо-видео для всех эпизодов
+│   └── media/                 # постеры сериалов
+└── src/
+    ├── app/                   # App Router
+    │   ├── page.tsx           # главная
+    │   ├── layout.tsx         # шапка, футер, шрифт, метаданные
+    │   ├── not-found.tsx      # 404
+    │   └── series/[lslug]/    # страница сериала
+    ├── components/            # шапка, футер, карточки, логотип
+    ├── features/
+    │   ├── home/              # hero, «Продолжить просмотр»
+    │   └── series/            # детальная страница, сезоны, плеер
+    └── lib/
+        ├── series.ts          # серверные запросы к БД (use cache)
+        ├── series-utils.ts    # чистые хелперы для клиента
+        ├── progress.ts        # localStorage-хранилище
+        ├── use-progress.ts    # React-хуки прогресса и списка
+        └── format.ts          # форматирование дат и длительности
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Быстрый старт
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Требования
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 20+
+- PostgreSQL 15+
+- npm
 
-## Learn More
+### Установка
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# 1. Зависимости
+npm install
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 2. Переменные окружения
+cp .env.example .env
+# укажите свой DATABASE_URL в .env
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 3. Схема БД и сиды
+npx prisma db init
+npm run db:seed
 
-## Deploy on Vercel
+# 4. Запуск
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Приложение будет доступно на [http://localhost:3000](http://localhost:3000).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Переменные окружения
+
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/red_series"
+```
+
+### Скрипты
+
+| Команда | Описание |
+| --- | --- |
+| `npm run dev` | Запуск dev-сервера (Turbopack) |
+| `npm run build` | Production-сборка |
+| `npm run start` | Запуск production-сервера |
+| `npm run lint` | ESLint |
+| `npm run db:seed` | Пересоздать данные: сериалы, эпизоды, жанры |
+
+## Модель данных
+
+```
+Series ──< SeriesGenre >── Genre
+   │
+   └──< Episode
+```
+
+- **Series** — сериал: название, slug, описание, год, рейтинг, возрастной рейтинг, постер.
+- **Episode** — эпизод: сезон, номер, название, описание, длительность, превью, видео.
+- **Genre** — жанр (Sci-Fi, Fantasy, Drama, Thriller).
+- **SeriesGenre** — связь многие-ко-многим между сериалами и жанрами.
+
+В сидах подготовлены 3 сериала и 15 эпизодов:
+
+- «Хроники Эхо» — 2 сезона, 6 эпизодов;
+- «Полночь в Нео-Токио» — 1 сезон, 5 эпизодов;
+- «Последний Алхимик» — 1 сезон, 4 эпизода.
+
+## Особенности реализации
+
+- **Разделение серверного и клиентского кода.** Запросы к БД находятся в `src/lib/series.ts` и помечены `"use cache"` + `cacheLife("minutes")`. Чистые хелперы вынесены в `src/lib/series-utils.ts`, чтобы Prisma не попадала в клиентский бандл.
+- **Prisma 8.** Используется новый API `db.orm.public.Series.include(...).where(...)`, контракт генерируется в `prisma/contract.json`.
+- **Собственный плеер.** Вместо сторонней библиотеки — нативный `<video>` с кастомными контролами, порталом в `document.body` и полной поддержкой клавиатуры и тач-устройств.
+- **Прогресс без бэкенда.** Просмотр и «Мой список» хранятся в `localStorage`; подписка на изменения реализована через `useSyncExternalStore`.
+- **Дизайн-система.** Токены цветов, анимации, стили скроллбара и range-инпутов — в `src/app/globals.css`.
+
+## Ограничения демо
+
+- В проекте только один видеофайл `public/demo.mp4` (98 секунд), поэтому все эпизоды воспроизводят его.
+- Превью эпизодов используют постеры сериалов — отдельных кадров в ассетах нет.
+- Авторизации и серверного профиля нет: «Мой список» и прогресс живут в браузере.
+- Данные каталога статичны и меняются через `prisma/seed.ts`.
+
+## Production-сборка
+
+```bash
+npm run build
+npm run start
+```
+
+В `next.config.ts` включён `output: "standalone"` — сборку можно запускать в контейнере без установки всех `node_modules`.

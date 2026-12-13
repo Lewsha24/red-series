@@ -4,6 +4,8 @@ model Episode {
   title     String
   slug      String   @unique
 
+  episodeNumber Int      @map("episode_number")
+  seasonNumber  Int      @map("season_number")
   description String?
   year      Int?
   rating    String?

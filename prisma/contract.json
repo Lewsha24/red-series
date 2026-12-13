@@ -55,6 +55,13 @@
                   "kind": "scalar"
                 }
               },
+              "episodeNumber": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -73,6 +80,13 @@
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "seasonNumber": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -158,6 +172,9 @@
                 "durationSec": {
                   "column": "duration_sec"
                 },
+                "episodeNumber": {
+                  "column": "episode_number"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -166,6 +183,9 @@
                 },
                 "rating": {
                   "column": "rating"
+                },
+                "seasonNumber": {
+                  "column": "season_number"
                 },
                 "seriesId": {
                   "column": "series_id"
@@ -206,6 +226,13 @@
                 }
               },
               "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -254,6 +281,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "name": {
+                  "column": "name"
                 },
                 "slug": {
                   "column": "slug"
@@ -562,6 +592,11 @@
                   "dataType": "pg/int4",
                   "nullable": false
                 },
+                "episode_number": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -576,6 +611,11 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
+                },
+                "season_number": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
                 },
                 "series_id": {
                   "codecId": "pg/text@1",
@@ -712,6 +752,11 @@
                   }
                 },
                 "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "name": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -921,7 +966,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "6964e04354af534e5caefb2bae8f574c26be5e203c179d126a5102f9525a90b3"
+    "storageHash": "d98e07b8bb77cad9a4301574f2a0521b3fda574e24d9ff93a1258690347fb705"
   },
   "execution": {
     "executionHash": "73e9c89e0e4361f24b83a51f8cf99e7d7c3af13c68670dc077c4bd437b846c8e",

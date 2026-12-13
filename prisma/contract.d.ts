@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'6964e04354af534e5caefb2bae8f574c26be5e203c179d126a5102f9525a90b3'>;
+  StorageHashBase<'d98e07b8bb77cad9a4301574f2a0521b3fda574e24d9ff93a1258690347fb705'>;
 export type ExecutionHash =
   ExecutionHashBase<'73e9c89e0e4361f24b83a51f8cf99e7d7c3af13c68670dc077c4bd437b846c8e'>;
 export type ProfileHash =
@@ -308,9 +308,11 @@ export namespace Models {
     createdAt: FieldOutputTypes['public']['Episode']['createdAt'];
     description: FieldOutputTypes['public']['Episode']['description'];
     durationSec: FieldOutputTypes['public']['Episode']['durationSec'];
+    episodeNumber: FieldOutputTypes['public']['Episode']['episodeNumber'];
     id: FieldOutputTypes['public']['Episode']['id'];
     imageUrl: FieldOutputTypes['public']['Episode']['imageUrl'];
     rating: FieldOutputTypes['public']['Episode']['rating'];
+    seasonNumber: FieldOutputTypes['public']['Episode']['seasonNumber'];
     seriesId: FieldOutputTypes['public']['Episode']['seriesId'];
     slug: FieldOutputTypes['public']['Episode']['slug'];
     thumbnailUrl: FieldOutputTypes['public']['Episode']['thumbnailUrl'];
@@ -324,6 +326,7 @@ export namespace Models {
   export type public_Genre = {
     createdAt: FieldOutputTypes['public']['Genre']['createdAt'];
     id: FieldOutputTypes['public']['Genre']['id'];
+    name: FieldOutputTypes['public']['Genre']['name'];
     slug: FieldOutputTypes['public']['Genre']['slug'];
     updatedAt: FieldOutputTypes['public']['Genre']['updatedAt'];
     series: public_SeriesGenre[];
@@ -410,6 +413,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly episode_number: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -426,6 +435,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly season_number: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly series_id: {
@@ -535,6 +550,12 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -738,6 +759,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
+              readonly episodeNumber: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -749,6 +774,10 @@ type ContractBase = Omit<
               readonly rating: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly seasonNumber: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly seriesId: {
                 readonly nullable: false;
@@ -804,9 +833,11 @@ type ContractBase = Omit<
                 readonly createdAt: { readonly column: 'created_at' };
                 readonly description: { readonly column: 'description' };
                 readonly durationSec: { readonly column: 'duration_sec' };
+                readonly episodeNumber: { readonly column: 'episode_number' };
                 readonly id: { readonly column: 'id' };
                 readonly imageUrl: { readonly column: 'image_url' };
                 readonly rating: { readonly column: 'rating' };
+                readonly seasonNumber: { readonly column: 'season_number' };
                 readonly seriesId: { readonly column: 'series_id' };
                 readonly slug: { readonly column: 'slug' };
                 readonly thumbnailUrl: { readonly column: 'thumbnail_url' };
@@ -828,6 +859,10 @@ type ContractBase = Omit<
                 };
               };
               readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -863,6 +898,7 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'created_at' };
                 readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
                 readonly slug: { readonly column: 'slug' };
                 readonly updatedAt: { readonly column: 'updated_at' };
               };
